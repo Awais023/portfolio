@@ -45,8 +45,8 @@
   --color-primary-soft: var(--primary-soft);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-display);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
 }
 
 /* ---------- Base styles ---------- */
@@ -57,7 +57,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: "Inter Variable", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

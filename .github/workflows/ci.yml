@@ -83,3 +83,28 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: checks
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: |
+          docker build -t portfolio:ci \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }} \
+            --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }} .
+
+      - name: Smoke test the container
+        run: |
+          docker run -d --name site -p 3000:3000 portfolio:ci
+          for i in $(seq 1 20); do
+            curl -fsS http://localhost:3000/api/health && exit 0
+            sleep 2
+          done
+          docker logs site
+          exit 1

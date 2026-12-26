@@ -13,7 +13,7 @@ export default defineConfig({
     : [["list"], ["html", { open: "never" }]],
 
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: process.env.PW_BASE_URL ?? `http://localhost:${PORT}`,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -24,10 +24,12 @@ export default defineConfig({
   ],
 
   // Starts the production server before the tests (requires `npm run build` first)
-  webServer: {
-    command: "npm run start",
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: process.env.PW_BASE_URL
+    ? undefined
+    : {
+        command: "npm run start",
+        url: `http://localhost:${PORT}`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });
