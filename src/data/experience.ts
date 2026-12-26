@@ -1,0 +1,43 @@
+import type { Experience } from "@/types";
+
+export const experience: Experience[] = [
+  {
+    id: "exp-sample-1",
+    visible: true,
+    isSample: true,
+    company: "Sample Company A",
+    logoUrl: null,
+    title: "Sample Job Title (Current)",
+    employmentType: "full-time",
+    startDate: "2022-01",
+    endDate: null,
+    location: "Sample City",
+    summary: "SAMPLE: Replace with a short description of this role.",
+    responsibilities: [
+      "SAMPLE: A responsibility",
+      "SAMPLE: Another responsibility",
+    ],
+    technologies: ["Playwright", "Java", "GitHub Actions"],
+    projects: ["SAMPLE: Project or product name"],
+    contributions: ["SAMPLE: A major contribution"],
+    achievements: ["SAMPLE: An achievement and its impact"],
+  },
+  {
+    id: "exp-sample-2",
+    visible: true,
+    isSample: true,
+    company: "Sample Company B",
+    logoUrl: null,
+    title: "Sample Earlier Job Title",
+    employmentType: "full-time",
+    startDate: "2019-06",
+    endDate: "2021-12",
+    location: "Sample City",
+    summary: "SAMPLE: Replace with a short description of this role.",
+    responsibilities: ["SAMPLE: A responsibility"],
+    technologies: ["Selenium", "SQL", "Jira"],
+    projects: [],
+    contributions: [],
+    achievements: [],
+  },
+];

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Dark mode is controlled by a "dark" class on <html> (next-themes adds it) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Light theme (default) ---------- */
+:root {
+  --background: #fafafa;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --primary: #4f46e5; /* indigo-600 */
+  --primary-foreground: #ffffff;
+  --primary-soft: #eef2ff; /* indigo-50 */
+  --ring: #6366f1;
+}
+
+/* ---------- Dark theme ---------- */
+.dark {
+  --background: #0b0f1a;
+  --foreground: #e2e8f0;
+  --card: #111827;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --border: #1f2937;
+  --primary: #818cf8; /* indigo-400 */
+  --primary-foreground: #0b0f1a;
+  --primary-soft: #1e1b4b; /* indigo-950 */
+  --ring: #818cf8;
+}
+
+/* ---------- Expose tokens to Tailwind as utilities ---------- */
+/* e.g. bg-background, text-muted-foreground, border-border, bg-primary */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+}
+
+/* ---------- Base styles ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Visible keyboard focus, important for accessibility */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

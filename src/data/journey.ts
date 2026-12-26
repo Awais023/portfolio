@@ -1,0 +1,48 @@
+import type { JourneyItem } from "@/types";
+
+export const journey: JourneyItem[] = [
+  {
+    id: "j-sample-1",
+    visible: true,
+    isSample: true,
+    order: 1,
+    stage: "past",
+    title: "[Sample] Where I started",
+    description: "SAMPLE: Describe your early career.",
+    timeframe: null,
+    tags: [],
+  },
+  {
+    id: "j-sample-2",
+    visible: true,
+    isSample: true,
+    order: 2,
+    stage: "current",
+    title: "[Sample] Current focus",
+    description: "SAMPLE: Describe what you focus on now.",
+    timeframe: "Now",
+    tags: ["Test Automation"],
+  },
+  {
+    id: "j-sample-3",
+    visible: true,
+    isSample: true,
+    order: 3,
+    stage: "exploring",
+    title: "[Sample] Technologies I'm exploring",
+    description: "SAMPLE: Cloud, DevOps, AI-assisted automation.",
+    timeframe: null,
+    tags: ["AWS", "Docker", "AI"],
+  },
+  {
+    id: "j-sample-4",
+    visible: true,
+    isSample: true,
+    order: 4,
+    stage: "goal",
+    title: "[Sample] Long-term goal",
+    description: "SAMPLE: Describe where you want to be.",
+    timeframe: "Your target year",
+    tags: [],
+  },
+];
